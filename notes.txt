@@ -1,0 +1,22 @@
+
+
+
+plsql 
+
+procedural language 
+
+
+
+DECLARE 
+
+
+BEGIN 
+
+
+END 
+
+
+---------------------------------------------
+
+dbms_output.put_line('hi...')
+

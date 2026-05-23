@@ -1,0 +1,126 @@
+question : block  that prints your full name. 
+
+BEGIN 
+
+    dbms_output.put_line('Royal Education HMT');
+
+END;
+
+----------------------------------------------------------
+
+question : perform addition of two numbers. 
+
+DECLARE
+
+    n1 int;
+    n2 int;
+    ans int; 
+
+BEGIN
+
+    n1 := 10 ; 
+    n2 := 20 ; 
+
+    ans := n1 + n2 ; 
+
+    dbms_output.put_line('addition '||ans);
+
+
+END; 
+
+----------------------------------------------------------
+
+question : check number is negative or positive. 
+
+
+DECLARE 
+
+    no : int ;
+
+BEGIN 
+
+    no := 7;
+
+    if no > 0 then 
+        dbms_output.put_line(no||' POSITIVE');
+    else 
+        dbms_output.put_line(no||' NEGATIVE ');
+    end if; 
+    
+END; 
+
+----------------------------------------------------------
+
+Question  : find out max from three numbers.  using if only. 
+
+
+DECLARE 
+
+    no1  int;
+    no2  int;
+    no3  int;
+
+BEGIN
+
+    no1 := 10;
+    no2 := 20;
+    no3 := 40; 
+
+    if no1 > no2 AND no1 > no3 then 
+        dbms_output.put_line('No1 MAX');
+    end if;
+
+    if no2 > no1 AND no2 > no3 then 
+        dbms_output.put_line('No2 MAX');
+    end if;
+
+    if no3 > no1 AND no3 > no2 then 
+        dbms_output.put_line('No3 Max');
+    end if; 
+
+    if no1 = no2 AND no2 == no3 then 
+      dbms_output.put_line('ALL ARE EQUALS');
+    end if; 
+
+END; 
+
+
+----------------------------------------------------------
+
+Question: check given numbers is divisble by 3 ,5 or 9 .
+            print Good Number if it's divisble 
+            print Bad Number if it's not divisble 
+
+
+DECLARE
+
+    no int; 
+
+BEGIN 
+
+    no := 12; 
+
+    if MOD(no,3) = 0  OR MOD(no,5) = 0 OR MOD(no,9) = 0 then 
+        dbms_output.put_line('GOOD NUMBER');
+    else 
+        dbms_output.put_line('BAD NUMBER');
+    end if;  
+
+END; 
+
+-----------------------------------------------------------------
+
+
+Question : Based on Marks of three sunbjects we have to print grade. 
+        Percentage < 35 => F 
+        Percentage 35-50 => C 
+        Percentage 51-70 => B 
+        Percentage 71-90 =>A 
+        Percentage 91-100 => A+ 
+USING ELSE IF LADER 
+
+
+
+
+-----------------------------------------------------------------
+
