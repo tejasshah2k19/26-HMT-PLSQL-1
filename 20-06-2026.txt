@@ -1,0 +1,21 @@
+procedure 
+
+DECLARE
+
+BEGIN
+
+END;
+/
+
+
+CREATE OR REPLACE PROCEDURE greetings 
+AS 
+BEGIN 
+   dbms_output.put_line('Good Morning!!!!'); 
+END; 
+/
+
+
+
+
+EXECUTE greetings;

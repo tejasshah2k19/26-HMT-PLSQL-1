@@ -286,30 +286,166 @@ BEGIN
 
 
 ---------------------------------------------------------------------------------
+20-06-2026 
+
+DECLARE
+
+BEGIN
+
+END;
+/
+
+CREATE OR REPLACE PROCEDURE greetings 
+AS 
+BEGIN 
+   dbms_output.put_line('Good Morning!!!!'); 
+END; 
+/
+
+EXECUTE greetings;
+
+
+create a procedure that accepts two numbers. and print max from it. 
+
+
+CREATE OR REPLACE procedure findMax(n1 IN NUMBER,n2 IN NUMBER) 
+
+as 
+
+begin 
+
+    if n1 > n2 then 
+        dbms_output.put_line('Max = '||n1)
+    else 
+        dbms_output.put_line('MAX = '||n2)
+    end if; 
+
+
+end; 
+/ 
+
+
+
+EXECUTE findMax(25,30);
+
+
+
+---------------------------------------------------------------------------
+
+find out max from three also check for all equals 
+
+create or replace procedure findMax(n1 in NUMBER,n2 in NUMBER,n3 in NUMBER)
+
+as 
+
+BEGIN 
+
+    if n1 > n2 AND n1 > n3 then 
+        dbms_output.put_line(n1||' is max');
+    elsif n2>n1 AND n2 > n3 then 
+        dbms_output.put_line(n2||' is max');
+    elsif n3 > n1 AND n3 > n2 then 
+        dbms_output.put_line(n3 || 'is max');
+    else 
+        dbms_output.put_line('ALL Are EQUALS');
+    end if; 
+
+END; 
+/
+
+execute findMax(1,2,3);
+execute findMax(10,200,30);
+execute findMax(100,2,3);
+execute findMax(1,1,1);
+
+
+---------------------------------------------------------------------------
 
 
 
 
 
+20Lac+ : YES 
+
+age 18-25 : NO 
+
+ADHAR CARD 
+
+PASSPORT 
+
+
+
+CREATE OR REPLACE PROCEDURE VISA_ELIGIBILITY(
+    P_AGE       IN NUMBER,
+    P_INCOME    IN NUMBER,
+    P_PASSPORT  IN BOOLEAN,
+    P_AADHAR    IN BOOLEAN
+)
+AS
+BEGIN
+    IF P_AGE >= 18 AND P_AGE <= 25 THEN
+        DBMS_OUTPUT.PUT_LINE('Not Eligible : Age must not be between 18 and 25');
+    
+    ELSIF P_INCOME < 2000000 THEN
+        DBMS_OUTPUT.PUT_LINE('Not Eligible : Income must be at least 20 Lakh');
+    
+    ELSIF P_PASSPORT = FALSE THEN
+        DBMS_OUTPUT.PUT_LINE('Not Eligible : Passport is required');
+    
+    ELSIF P_AADHAR = FALSE THEN
+        DBMS_OUTPUT.PUT_LINE('Not Eligible : Aadhaar Card is required');
+    
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Eligible for Visa');
+    END IF;
+END;
+/
+
+VISA_ELIGIBILITY(22, 1500000, TRUE, TRUE);
+VISA_ELIGIBILITY(17, 2500000, TRUE, TRUE);
+
+
+
+P_AGE      -- Procedure Parameter
+V_AGE      -- Local Variable
+G_AGE      -- Global Variable
+C_AGE      -- Constant
+
+
+how to use out Parameter? 
+
+-- find out max from two numbers and return max 
+
+
+create or replace procedure findMax(a in number , b in number , ans out number)
+as 
+
+begin 
+    if a > b  then
+        ans := a ; 
+    else 
+      ans := b ; 
+    end if; 
+end; 
+/
 
 
 
 
+declare 
+  returnOutput number:=1; 
+begin  
+   findMax(1,2,returnOutput);
+   dbms_output.put_line(returnOutput);
+end;
+/ 
+--------------------------------------------------------------------------------------------------------
+pending 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+types of argument : 
+Positional notation
+Named notation
+Mixed notation
 
 
 
