@@ -1,0 +1,158 @@
+else if.............
+
+DECLARE 
+
+  height float;
+  weight float;
+  bmi float; 
+  
+BEGIN
+
+  
+   weight := 85;
+   height := 1.5748;
+   
+   bmi := weight/ (height*height); 
+   
+   dbms_output.put_line('BMI => '||bmi);
+
+  
+  if bmi <= 18.5 then 
+    dbms_output.put_line('UNDER WEIGHT');
+  elsif   bmi > 18.5 AND bmi <= 24.9 then 
+    dbms_output.put_line('NORMAL WEIGHT');
+  elsif bmi > 24.9 AND bmi <= 29.9 then
+    dbms_output.put_line('OVER WEIGHT');
+  elsif bmi >29.9 AND bmi <= 34.9 then 
+    dbms_output.put_line('Obesity (Class I)');
+  elsif bmi >34.9 AND bmi <= 39.9 then 
+    dbms_output.put_line('Obesity (Class II)');
+  else 
+    dbms_output.put_line('Obesity (Class III)');
+  end if;
+    
+
+
+
+END; 
+
+--------------------------------------------------------------------
+
+DECLARE 
+
+    i int; 
+
+BEGIN 
+
+    i := 1 ; 
+
+    LOOP 
+
+        dbms_output.put_line('Royal '); 
+
+        i := i + 1; 
+
+        EXIT when i = 5;      
+
+    END LOOP; 
+
+END; 
+
+--------------------------------------------------------------------
+
+multiplication table of a number :-
+
+
+num :=  5 
+
+
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+
+
+
+DECLARE 
+
+    num int ; 
+    i int; 
+
+BEGIN
+
+    num := 5 ; 
+    i := 1; 
+
+
+    LOOP 
+
+
+        dbms_output.put_line(num*i);
+
+     i := i + 1;
+     EXIT WHEN i = 11 ; 
+    END LOOP; 
+
+END;
+
+--------------------------------------------------------------------------------------------
+
+
+DECLARE 
+
+    num int ;
+    i int; 
+
+BEGIN
+
+    i:=1;
+    num:=5; 
+
+    while i <= 10 LOOP 
+
+        dbms_output.put_line(num*i); 
+
+        i:= i+1; 
+    END LOOP; 
+
+END;
+
+----------------------------------------------------------------------------------------------
+
+
+DECLARE 
+
+    num int;
+    
+BEGIN 
+
+    num := 5; 
+    for i in 1..10 LOOP 
+
+        dbms_output.put_line(num*i);
+
+    END LOOP; 
+
+END; 
+
+----------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+

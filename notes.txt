@@ -20,3 +20,306 @@ END
 
 dbms_output.put_line('hi...')
 
+loop --> interative---> 
+
+
+loop type 1: 
+
+i := 1 ;
+
+LOOP 
+
+    i := i + 1 ; 
+
+    dbms_output.put_line('Royal ');
+
+    EXIT when i = 5;
+
+END LOOP;
+
+
+loop type 2:  WHILE 
+
+
+
+while condition  LOOP 
+
+
+
+END LOOP;
+
+
+---------------------------
+
+DECLARE 
+
+    num int ;
+    i int; 
+
+BEGIN
+
+    i:=1;
+    num:=5; 
+
+    while i <= 10 LOOP 
+
+        dbms_output.put_line(num*i); 
+
+        i:= i+1; 
+    END LOOP; 
+
+END;
+
+---------------------------------------
+
+loop type 3 :
+
+
+for i in range LOOP 
+
+
+END LOOP; 
+
+
+for i in 1..10 LOOP 
+
+
+END LOOP; 
+
+
+
+---------------------------------------
+
+1:  1
+2:  4
+3:  9
+4:  16
+5:  25
+6:  36
+7:  49
+
+
+
+for i in range 1..7 LOOP 
+
+        dbms_output.put_line(i*i);
+
+END LOOP; 
+
+
+---------------------------------------
+
+1
+2
+3
+4
+5
+
+
+for i in   1..5 LOOP 
+
+
+    dbms_output.put_line(i);
+
+END LOOP; 
+
+
+
+
+1
+12
+123
+1234
+12345
+
+
+
+
+
+
+for i in   1..5 LOOP
+
+    for j in   1..5 LOOP
+            dbms_output.put(j);
+    END LOOP;
+
+    dbms_output.put_line('');
+
+END LOOP; 
+
+i       op
+1        1  
+2        12 
+3        123 
+4        1234
+5        12345   
+
+
+
+-----------------------------------------
+
+12345
+1234
+123
+12
+1
+
+
+i       j
+5       12345
+4       1234
+3       123
+2       12
+1       1
+
+
+BEGIN 
+
+  for i in  REVERSE 1..5 LOOP
+
+      for j in 1..i LOOP
+          dbms_output.put(j);
+      end LOOP; 
+     dbms_output.put_line('');
+     
+  end LOOP;
+
+  
+END;
+/
+
+-----------------------------------------
+
+1        1
+12      21
+123    321 
+1234  4321
+1234554321 
+
+
+
+
+
+
+begin 
+  
+for i in  1..5 LOOP
+
+    for j in  1..i LOOP
+            dbms_output.put(j);
+    END LOOP;
+
+
+    for s in 1..5-i LOOP 
+        dbms_output.put('__');
+    end LOOP;
+
+    for k in REVERSE 1..i  LOOP 
+        dbms_output.put(k);
+    end LOOP;
+
+    dbms_output.put_line('');
+
+END LOOP; 
+end;
+/
+
+row = 5 
+I   j       k            s
+1   1       1            4 8 
+2   12      21           3 6 
+3   123     321          2 4
+4                        1 2
+5                        0 0 
+
+
+
+
+
+-----------------------------------------------------------------------
+constant variable :-  fix value variable 
+                      once we assign value we can not modify. 
+                      we must have to assign value. 
+                      we use CONSTANT keyword to mark variable as a constant. 
+
+
+DECLARE 
+        balance int;  --normal variable  
+        MIN_BAL constant int := 5000; --constant variable 
+        PI constant number := 3.14; -- constant variable 
+BEGIN 
+        dbms_output.put_line(MIN_BAL);
+        dbms_output.put_line(PI);
+end; 
+/
+
+-----------------------------------------------------------------------
+Scope of the variable :- 
+                local variable
+                global variable 
+
+
+                if we declare variable inside declare block that variable is known as global variable 
+
+
+
+
+DECLARE 
+        balance int;  --global variable  
+BEGIN 
+
+        for i in 1..5 LOOP 
+            --i is a block or local variable that access inside this loop only. 
+        end loop; 
+
+
+        declare
+                gold int := 150000; --local variable 
+        begin 
+
+        end; 
+
+        -- can we access i here -> 
+        dbms_output.put_line(i); --error 
+ end; 
+/
+
+
+---------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
