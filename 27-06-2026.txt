@@ -1,0 +1,100 @@
+create or replace procedure greetings 
+as 
+    v_time number :=   to_number(to_char(sysdate,'HH24')) ;
+begin 
+  
+    dbms_output.put_line(v_time);
+end;
+/
+execute greetings;
+-------------------------------------------------------------------
+
+take input monthly salary from user and calculate tax and return.
+
+
+100000 => 1200000  => Tax 0 
+
+150000 => 1800000 => 3,60,000
+
+Income Range (₹)Tax RateUp to 
+1200000                     NIL 
+12,00,001 to 16,00,000      15%
+16,00,001 to 20,00,000      20%
+20,00,001 to 24,00,000      25%
+Above 24,00,000             30%
+
+
+
+create or replace procedure taxCalc(salary in number,tax out number)
+
+as 
+
+  v_total_salary number := salary * 12 ; 
+  v_tax number; 
+begin 
+
+  dbms_output.put_line('total salary => '||v_total_salary);
+
+
+  if v_total_salary >= 0 AND v_total_salary <= 1200000 then 
+    v_tax = 0; 
+  end if; 
+  
+end;
+/
+
+
+
+-----------------------------------------------------------------------------------
+
+
+create or replace procedure taxCalc(salary in number,tax out number)
+as 
+
+  v_total_salary number; 
+  v_tax number; 
+
+begin 
+
+    v_total_salary := salary  * 12; 
+
+    if v_total_salary <= 1200000 then
+      v_tax := 0 ;
+    elsif v_total_salary > 1200000 AND v_total_salary <= 1600000 then 
+      v_tax := 15 ;
+    elsif v_total_salary >1600000 AND v_total_salary <= 2000000 then 
+      v_tax := 20;
+    elsif v_total_salary >2000000 AND v_total_salary <= 2400000 then 
+      v_tax := 25;
+    else 
+      v_tax := 30;
+    end if; 
+
+    tax := (v_total_salary * v_tax ) / 100 ; 
+
+    dbms_output.put_line('Annual Salary = '||v_total_salary);
+    dbms_output.put_line('Tax % = '||v_tax);
+    dbms_output.put_line('Tax Amount = '||tax);
+    
+    
+
+end;
+/
+
+declare 
+  myTax number; 
+begin 
+  taxCalc(150000,myTax);
+  dbms_output.put_line('TAX => '||myTax);
+end;
+/
+
+-------------------------------------------------------------------
+
+
+
+
+
+
+
+
