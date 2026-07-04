@@ -447,13 +447,112 @@ Positional notation
 Named notation
 Mixed notation
 
+---------------------------------------------------------------------------------------------------
+
+show databases; 
+
+create database hmtplsql;
+
+use hmtplsql;
+
+create procedure 
+
+call pro(); 
+
+
+DELIMITER $$
+
+CREATE PROCEDURE Demo()
+BEGIN
+    SELECT 'Hello';
+    SELECT 'Welcome';
+END $$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE PROCEDURE WelcomeMessage()
+BEGIN
+    SELECT 'Welcome to MySQL';
+END $$
+
+DELIMITER ;
+
+
+SHOW PROCEDURE STATUS;
+SHOW PROCEDURE STATUS
+WHERE Db = DATABASE();
+
+show procedure status where db  = 'hmtplsql' ; 
+
+DROP PROCEDURE WelcomeMessage;
+
+DROP PROCEDURE IF EXISTS WelcomeMessage;
+
+drop procedure if EXISTS greet;
+
+DELIMITER $$
+create procedure greet()
+begin 
+    select 'Hi' ;
+    select 'Bye' ; 
+
+end $$ 
+
+
+DELIMITER ;
+
+
+call greet();
+
+
+##### addition of two numbers####### 
+
+DELIMITER $$
+
+CREATE PROCEDURE AddNumbers()
+BEGIN
+    DECLARE num1 INT DEFAULT 10;
+    DECLARE num2 INT DEFAULT 20;
+    DECLARE sum INT;
+
+    SET sum = num1 + num2;
+
+    SELECT num1 AS First_Number,
+           num2 AS Second_Number,
+           sum AS Total;
+END $$
+
+DELIMITER ;
 
 
 
+DELIMITER $$
+ 
+
+ create procedure addoftwo()
+  begin
+  declare a int default 10;
+  declare b int default 20;
+  declare ans int;
+  set ans = a + b;
+  select a AS 'Num1' , b AS 'Num2' , ans As 'Addition' ;
+  end $$
 
 
 
+ create procedure sumoftwo(in a int,in b int)
+    -> begin
+    -> declare ans int;
+    -> set ans = a + b;
+    -> select a as Num1 , b as Num2 , ans as Addition ;
+    -> end $$
 
+
+
+    
 
 
 
