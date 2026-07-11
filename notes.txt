@@ -549,6 +549,156 @@ DELIMITER $$
     -> set ans = a + b;
     -> select a as Num1 , b as Num2 , ans as Addition ;
     -> end $$
+----------------------------------------------------------
+
+
+function => return 
+internal  - string date aggregate -> select now() ; 
+udf  - 
+
+
+DELIMITER $$ 
+
+create function addition(in a int , in b int)
+returns int 
+DETERMINISTIC
+begin
+
+    declare ans int;
+    set  ans = a + b; 
+    return ans; 
+end
+
+DELIMITER ; 
+
+
+select addition(10,20) ; 
+--------------------------------------------------
+
+create function that return max from two numbers. 
+select maxNum(1,2); // 2 
+
+DELIMITER $$ 
+
+create function maxNum(a  int , b int )
+returns int 
+DETERMINISTIC
+begin 
+    if a > b then 
+        return a ;
+    else 
+        return b; 
+    end if; 
+end $$ 
+
+DELIMITER ; 
+
+select maxNum(22,33); 
+-----------------------------------------------------
+employees 
+        employeeId int pk AI 
+        emp_name varchar(20)
+        salary int 
+        department varchar 
+
+create table employees (
+    employeeId int primary key auto_increment,
+    empName varchar(20),
+    salary int, 
+    department varchar(20)
+) ; 
+ 
+select * from employees; 
+
+insert into employees (empName,salary,department) values ('rock',55000,'HR');
+insert into employees (empName,salary,department) values ('sakira',35000,'HR');
+insert into employees (empName,salary,department) values ('yoyo',65000,'IT');
+insert into employees (empName,salary,department) values ('pop',95000,'MKT');
+insert into employees (empName,salary,department) values ('teranova',55000,'IT');
+insert into employees (empName,salary,department) values ('jack',15000,'HR');
+
+
+1) getSalary(empId) : get salary of given id 
+
+SELECT salary from employees where employeeId = empId ; 
+
+SELECT salary into v_sal  from employees where employeeId = empId ; 
+
+
+DELIMITER $$ 
+
+create function getSalary(empId in)
+returns int
+READS SQL DATA 
+begin 
+    declare v_sal int; 
+    SELECT salary into v_sal from employees WHERE employeeId = empId; 
+    return v_sal; 
+end $$ 
+
+DELIMITER ; 
+
+select getSalary(3); 
+
+2) getHighestPaid() : return employee name who gets highest salary 
+
+3) getBonus(empId) : return bonus based on salary , input as empId 
+    50000 < 15% 
+    50001 + 10%
+    1L +    5% 
+
+
+select emp_name , salary , getBonus(employeeId) from employees; 
+
+select sum(salary) from employees; 
+
+
+
+DELIMITER $$ 
+
+create function getBonus(empId_v int)
+returns int 
+READS SQL DATA 
+begin 
+    declare salary_v int ; 
+
+    select salary into salary_v from employees where employeeId = empId_v; 
+
+    if salary_v <= 50000 then 
+        return salary_v * 0.15 ; 
+    elseif salary_v <= 100000 then 
+        return salary_v * 0.10; 
+    else
+        return salary_v * 0.05 ; 
+    end if; 
+end $$ 
+
+
+select getBonus(3); 
+
+select empName , salary , getBonus(employeeId) from employees; 
+
+
+--------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
