@@ -679,7 +679,34 @@ select getBonus(3);
 select empName , salary , getBonus(employeeId) from employees; 
 
 
---------------------------------------------------
+------------------------------------------------------------
+
+getBudget( ) 
+
+
+55000       5500    60500
+35000       5250    40250
+65000       6500    XXXXX
+95000       XX      XX
+55000       XX      XX
+15000       XX      XX
+
+
+total salary    new salary  
+320000          XXXXXXX 
+
+
+select sum(salary) as 'Total Salary'  , getBudget() as 'New Salary'   from employees; 
+
+
+
+select salary into v_sal  from employees ;  
+
+multiple records -> salary 
+                    salary , department name 
+                    empId , department name , salary , name 
+
+CURSOR 
 
 
 
@@ -693,6 +720,122 @@ select empName , salary , getBonus(employeeId) from employees;
 
 
 
+
+
+
+What is a CURSOR?
+
+A CURSOR is a pointer that retrieves rows from a query one by one.
+
+
+Employee Table 
+
+| emp_id | emp_name | salary |
+| ------ | -------- | ------ |
+| 101    | Amit     | 25000  |
+| 102    | Riya     | 45000  |
+| 103    | Raj      | 38000  |
+
+
+
+Cursor
+   ↓
+Row 1 → Amit
+   ↓
+Row 2 → Riya
+   ↓
+Row 3 → Raj
+   ↓
+End
+
+
+
+Cursor Lifecycle
+
+Every cursor follows 5 steps:
+
+1. DECLARE CURSOR
+        ↓
+2. DECLARE CONTINUE HANDLER
+        ↓
+3. OPEN CURSOR
+        ↓
+4. FETCH EACH ROW
+        ↓
+5. CLOSE CURSOR
+ 
+
+
+
+
+IMPORTANT!!!! 
+Can we use CURSOR in MySQL Function?
+No
+Only Stored Procedures support cursors.
+
+
+Why use CURSOR?
+Row-by-row processing
+Complex business logic
+Data migration
+Validation
+Generating reports
+
+
+
+
+Cursor prcessing Order :->
+
+DECLARE Variables
+        
+DECLARE CURSOR
+        
+DECLARE HANDLER
+        
+OPEN
+    
+FETCH
+        
+LOOP
+        
+CLOSE
+
+
+DELIMITER $$
+
+CREATE PROCEDURE showEmployeeNames()
+
+BEGIN
+    DECLARE done INT DEFAULT FALSE;
+   
+    DECLARE v_name VARCHAR(50);
+
+    DECLARE emp_cursor CURSOR FOR
+        SELECT emp_name FROM Employee;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET done = TRUE;
+
+    OPEN emp_cursor;
+
+     read_loop : LOOP
+
+        FETCH emp_cursor INTO v_name;
+
+        IF done THEN
+            LEAVE read_loop;
+        END IF;
+
+        SELECT v_name;
+
+    END LOOP;
+
+    CLOSE emp_cursor;
+END $$
+
+DELIMITER ;
+
+---------------------------------------------------------------------------------------------------------
 
 
 
