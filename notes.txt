@@ -838,6 +838,138 @@ DELIMITER ;
 ---------------------------------------------------------------------------------------------------------
 
 
+procedure -> argument -> 2 -> division -> print 
+
+    division(10,2) => 5 
+
+---------------------------------------------------------------------------------------------------------
+
+
+Types of Handlers
+
+1. CONTINUE Handler
+
+Executes the handler and then continues with the next statement.
+
+DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+BEGIN
+    SELECT 'An error occurred, but execution continues.';
+END;
+
+
+2. EXIT Handler
+
+Executes the handler and exits the current block.
+
+DECLARE EXIT HANDLER FOR SQLEXCEPTION
+BEGIN
+    SELECT 'An error occurred. Procedure terminated.';
+END;
+
+
+
+
+
+DELIMITER $$
+
+CREATE PROCEDURE divison(
+    IN a INT,
+    IN b INT
+)
+
+
+BEGIN
+    DECLARE ans INT; 
+    set ans = a / b ;
+    
+    SELECT CONCAT('division = ', ans) AS Message;
+
+
+END $$
+
+DELIMITER ; 
+
+
+
+DELIMITER $$
+
+CREATE PROCEDURE AddEmployee(
+    IN p_id INT,
+    IN p_name VARCHAR(50)
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        SELECT 'Error occurred while inserting data.';
+    END;
+
+    INSERT INTO employee(id, name)
+    VALUES (p_id, p_name);
+
+    SELECT 'Record inserted successfully.';
+END $$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE PROCEDURE divide_numbers(
+    IN a INT,
+    IN b INT
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        SELECT 'Exception handled: Division by zero' AS message;
+    END;
+
+    IF b = 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Division by zero';
+    END IF;
+
+    SELECT a / b AS result;
+END $$
+
+DELIMITER ;
+
+
+
+
+
+DELIMITER $$
+
+
+create table users (
+        userId int primary key,
+        email varchar(20) uniq,
+        salary int  
+); 
+
+create procedure signup(In v_userId int,In v_email varchar,In v_salary int)
+begin 
+
+
+        DECLARE EXIT HANDLER FOR SQLEXCEPTION
+        BEGIN
+                SELECT 'Error occurred while inserting data : duplicate email / userId ';
+        END;
+
+
+    insert into users (userId,email,salary) values (v_userId,v_email,v_salary); 
+
+    
+
+end $$ 
+
+DELIMITER ;
+
+
+call signup(1,'sakira@gmail.com',15000);
+call signup(2,'sakira@gmail.com',15000);
+
+
 
 
 
